@@ -7,7 +7,7 @@
   --color-elevated: #1e2638;
   --color-text: #f8fafc;
   --color-muted: #94a3b8;
-  --color-faint: #64748b;
+  --color-faint: #8190a5;
   --color-accent: #10b981;
   --color-accent-hover: #34d399;
   --color-accent-dim: rgba(16, 185, 129, 0.08);
@@ -55,8 +55,13 @@
   --font-mono: var(--font-jetbrains-mono);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 html {
-  scroll-behavior: smooth;
   color-scheme: dark;
   -webkit-font-smoothing: antialiased;
 }
@@ -108,4 +113,12 @@ body {
   background: var(--color-surface-hover);
   border-color: var(--color-accent);
   box-shadow: 0 0 0 1px var(--color-accent);
+}
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+section[id] {
+  scroll-margin-top: 4rem;
 }

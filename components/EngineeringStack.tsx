@@ -1,106 +1,104 @@
-"use client";
-
+// Every skill here is used in a project on this page.
 const stackDomains = [
   {
-    title: "Voice AI & Multi-Agent Frameworks",
-    description: "Real-time streaming audio protocols, intent routing, and role-based agent orchestration.",
+    title: "Agents and voice",
+    description: "Tool-calling agents, workflow automation and live voice integration.",
     technologies: [
-      "CrewAI Multi-Agent",
-      "Deepgram Nova-3 ASR",
-      "ElevenLabs Neural TTS",
-      "Twilio Media Streams",
-      "FastAPI WebSockets",
-      "Google Gemini 2.5 Flash",
-      "OpenRouter Layer"
-    ]
+      "CrewAI",
+      "Google Gemini API",
+      "n8n",
+      "Tool calling",
+      "Twilio",
+      "Deepgram",
+      "ElevenLabs",
+      "WebSockets",
+    ],
   },
   {
-    title: "RAG & Vector Search Infrastructure",
-    description: "Hybrid search retrievers, dense vector indexes, and reranking pipelines for grounded answers.",
+    title: "Retrieval",
+    description: "Hybrid search and its evaluation, not just a vector store.",
     technologies: [
-      "ChromaDB & FAISS",
-      "Sentence-Transformers",
+      "BM25 (rank-bm25)",
+      "ChromaDB",
       "Supabase pgvector",
-      "BM25 Sparse Search",
-      "Reciprocal Rank Fusion (RRF)",
-      "Cross-Encoder Reranking",
-      "RapidFuzz Matching"
-    ]
+      "Reciprocal Rank Fusion",
+      "Cross-encoder reranking",
+      "Hit rate, MRR, NDCG",
+    ],
   },
   {
-    title: "Machine Learning & Analytics",
-    description: "Supervised classification, class imbalance tuning, and model explainability frameworks.",
+    title: "Computer vision",
+    description: "Fine-tuning and evaluating detectors on messy local data.",
+    technologies: ["YOLOv8 (Ultralytics)", "OpenCV", "mAP evaluation", "Object tracking"],
+  },
+  {
+    title: "Machine learning",
+    description: "Baselines, time-based validation and leakage checks before any headline number.",
     technologies: [
-      "XGBoost Classifier",
-      "SHAP Explainability",
-      "scikit-learn Pipelines",
+      "XGBoost",
       "LightGBM",
-      "Feature Engineering",
-      "Pandas & NumPy"
-    ]
+      "scikit-learn",
+      "SHAP",
+      "Lasso and Ridge",
+      "pandas and NumPy",
+    ],
   },
   {
-    title: "Backend & Data Infrastructure",
-    description: "Microservice decoupling, persistent data stores, session state caching, and frontend UI.",
+    title: "Backend and data",
+    description: "Services, state, scheduling and tests.",
     technologies: [
-      "Python 3.11+",
-      "FastAPI REST Backend",
+      "Python",
+      "FastAPI",
       "PostgreSQL",
-      "Redis Session Store",
-      "Docker Containers",
-      "React Analytics UI",
-      "n8n Automation"
-    ]
-  }
+      "Redis",
+      "APScheduler",
+      "Streamlit",
+      "pytest",
+      "Docker Compose (local services)",
+    ],
+  },
+  {
+    title: "Web",
+    description: "This site, plus the AgentVoice dashboard that I co-built.",
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+  },
 ];
 
 export default function EngineeringStack() {
   return (
     <section id="stack" className="py-20 md:py-28 border-t border-border">
       <div className="max-w-7xl mx-auto px-6 md:px-8">
-        
-        {/* Section Header */}
-        <div className="mb-14">
+        <div className="mb-12">
           <span className="text-xs font-mono text-accent uppercase tracking-wider block mb-2">
-            Technical Stack
+            Skills
           </span>
           <h2 className="font-display text-3xl sm:text-4xl font-bold text-text tracking-tight">
-            Engineering Stack & Core Technologies
+            Tools I have used in the projects above
           </h2>
-          <p className="mt-2 text-muted text-sm max-w-xl font-sans">
-            Specialized frameworks, databases, and microservice tooling used across voice AI, RAG, and ML systems.
-          </p>
         </div>
 
-        {/* 4-Domain Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {stackDomains.map((domain, idx) => (
-            <div key={idx} className="editorial-card rounded-xl p-6 md:p-8 space-y-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {stackDomains.map((domain) => (
+            <div key={domain.title} className="editorial-card rounded-xl p-6 space-y-4">
               <div className="space-y-1">
-                <span className="text-xs font-mono text-accent">0{idx + 1} // Domain</span>
-                <h3 className="font-display font-bold text-xl text-text">
-                  {domain.title}
-                </h3>
+                <h3 className="font-display font-bold text-lg text-text">{domain.title}</h3>
+                <p className="text-sm text-muted font-sans leading-relaxed">
+                  {domain.description}
+                </p>
               </div>
-              
-              <p className="text-xs text-muted font-sans leading-relaxed">
-                {domain.description}
-              </p>
-
-              <div className="pt-3 border-t border-border flex flex-wrap gap-2">
+              <ul className="pt-3 border-t border-border flex flex-wrap gap-2">
                 {domain.technologies.map((tech) => (
-                  <span
+                  <li
                     key={tech}
                     className="px-3 py-1 rounded bg-bg border border-border text-xs font-mono text-muted"
                   >
                     {tech}
-                  </span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           ))}
         </div>
-
       </div>
     </section>
   );
