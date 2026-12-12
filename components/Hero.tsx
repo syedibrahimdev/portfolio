@@ -22,9 +22,9 @@ const architectureNodes: NodeSpec[] = [
     category: "Voice telephony",
     tag: "Twilio",
     ownership: "Tested and debugged by me",
-    technologies: ["Twilio", "FastAPI", "WebSockets"],
+    technologies: ["Twilio", "FastAPI", "WebSockets", "mu-law audio"],
     description:
-      "Streams call audio between the phone network and the backend over WebSockets.",
+      "Streams call audio between the phone network and the backend over WebSockets, in telephony mu-law encoding.",
     architectureDetails:
       "Built by teammates. My part: 10+ test calls a day, and tracing and fixing the bugs they exposed in this path.",
   },
@@ -33,11 +33,11 @@ const architectureNodes: NodeSpec[] = [
     stepNumber: "02",
     title: "Speech-to-text and text-to-speech",
     category: "Speech AI",
-    tag: "Deepgram, ElevenLabs",
+    tag: "Deepgram Nova-3, ElevenLabs",
     ownership: "Tested and debugged by me",
-    technologies: ["Deepgram", "ElevenLabs"],
+    technologies: ["Deepgram Nova-3", "ElevenLabs", "Barge-in"],
     description:
-      "Deepgram transcribes the caller; ElevenLabs speaks the agent's replies.",
+      "Deepgram Nova-3 transcribes the caller; ElevenLabs speaks the agent's replies. The caller can interrupt the agent mid-sentence (barge-in).",
     architectureDetails:
       "Built by teammates. I tested it end to end on live calls and fixed bugs I found.",
   },
@@ -61,9 +61,9 @@ const architectureNodes: NodeSpec[] = [
     category: "Orchestration",
     tag: "CrewAI, Gemini",
     ownership: "Co-designed with my team lead",
-    technologies: ["CrewAI", "Gemini", "PostgreSQL"],
+    technologies: ["CrewAI", "Gemini via OpenRouter", "PostgreSQL"],
     description:
-      "Nine CrewAI agents handle intents such as scheduling and clinic questions. Routing is keyword-first with an LLM fallback.",
+      "Nine CrewAI agents handle intents such as scheduling and clinic questions. Routing is keyword-first with an LLM fallback. Gemini calls go through OpenRouter.",
     architectureDetails:
       "The agent design and the PostgreSQL layer were shared work between me and my team lead.",
   },
