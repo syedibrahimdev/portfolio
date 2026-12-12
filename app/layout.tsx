@@ -24,9 +24,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Syed Ibrahim Ahmed — AI Systems Builder & ML Engineer",
+  title: "Syed Ibrahim Ahmed | AI / ML Engineer",
   description:
-    "Production-ready AI systems, real-time voice AI infrastructure (AgentVoice AI), multi-agent workflows, hybrid RAG retrievers, and production ML pipelines.",
+    "Portfolio of Syed Ibrahim Ahmed: hybrid retrieval, voice agents, computer vision and machine learning projects, with measured results and stated limits.",
 };
 
 export default function RootLayout({

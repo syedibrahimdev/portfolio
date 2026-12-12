@@ -4,8 +4,8 @@ import { useState, useEffect, useRef } from "react";
 import ThemeToggle from "./ThemeToggle";
 
 const navLinks = [
-  { href: "#work", label: "Selected Work" },
-  { href: "#stack", label: "Engineering Stack" },
+  { href: "#work", label: "Projects" },
+  { href: "#stack", label: "Skills" },
   { href: "#education", label: "Education" },
   { href: "#contact", label: "Contact" },
 ];
@@ -23,7 +23,7 @@ export default function Nav() {
       setVisible(current < lastScroll.current || current < 80);
       lastScroll.current = current;
     };
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -44,7 +44,7 @@ export default function Nav() {
             Syed Ibrahim Ahmed
           </span>
           <span className="hidden sm:inline-block text-xs text-muted border-l border-border pl-3 font-mono">
-            AI Systems Builder
+            AI / ML Engineer
           </span>
         </a>
 
@@ -71,6 +71,7 @@ export default function Nav() {
             onClick={() => setMobileOpen(!mobileOpen)}
             className="w-9 h-9 flex items-center justify-center text-muted hover:text-text border border-border rounded bg-surface"
             aria-label="Toggle menu"
+            aria-expanded={mobileOpen}
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
               {mobileOpen ? <path d="M18 6L6 18M6 6l12 12" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
